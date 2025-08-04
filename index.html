@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gemini Chat Web</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>986
+<body>
+  <div class="container">
+    <h1>Gemini Chat</h1>
+    <div class="chat-model-row" style="margin-bottom:10px;">
+      <label for="chat-model-select" style="color:#bb86fc;font-weight:600;">Chat Model:</label>
+      <select id="chat-model-select" style="margin-left:8px;padding:6px 10px;border-radius:6px;background:#2c2c2c;color:#e0e0e0;border:1px solid #444;">
+        <option value="gemini">Gemini (Google)</option>
+        <option value="kimi">Kimi-K2 (Hugging Face OpenRouter)</option>
+      </select>
+      <input type="text" id="hf-chat-api-key" placeholder="Hugging Face Token for Kimi-K2" autocomplete="off" style="display:none;margin-left:10px;width:260px;padding:6px 10px;border-radius:6px;background:#2c2c2c;color:#e0e0e0;border:1px solid #444;" />
+    </div>
+    <input type="text" id="apiKey" placeholder="Enter your Gemini API Key" autocomplete="off" />
+    <textarea id="input" placeholder="Type your message here..."></textarea>
+    <button id="send">Send</button>
+    <button class="clear-button" id="clear-chat">Clear chat</button>
+    <div class="action-buttons">
+      <button id="copy-response">Copy Last Response</button>
+      <button id="export-chat">Export Chat</button>
+      <button id="clear-memory">Clear Memory</button>
+    </div>
+    <div id="response"></div>
+    <div id="memory-slots-container">
+      <h2>Memory Slots</h2>
+      <div id="memory-slots"></div>
+      <button id="add-memory-slot">+ Add Memory</button>
+    </div>
+    <div id="imagegen-section">
+      <h2>Free Image Generation (No API Key Required)</h2>
+      <select id="imagegen-model" style="width:100%;margin-bottom:10px;padding:8px 12px;border-radius:8px;background:#2c2c2c;color:#e0e0e0;border:1px solid #444;">
+        <option value="placeholder">Placeholder.com (Demo Images)</option>
+        <option value="picsum">Picsum Photos (Random Images)</option>
+        <option value="dicebear">DiceBear Avatars (Generated)</option>
+        <option value="robohash">RoboHash (Robot Avatars)</option>
+      </select>
+      <textarea id="imagegen-prompt" placeholder="Describe the image you want..." rows="2"></textarea>
+      <button id="imagegen-generate">Generate Image</button>
+      <div id="imagegen-loading" style="display:none; margin-top:10px; color:#bb86fc;">Generating image...</div>
+      <div id="imagegen-result"></div>
+    </div>
+    <div class="credit">Made by Rajat (Gemini Edition)</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
+
